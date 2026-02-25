@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Panel Admin</h2>
+    <p>Puedes agregar nuevas carreras.</p>
+
+    <form method="POST" action="/carreras">
+        <input name="nombre" placeholder="Nombre carrera" required>
+        <select name="estado">
+            <option>Verde</option>
+            <option>Amarilla</option>
+            <option>Roja</option>
+        </select>
+        <button>Agregar</button>
+    </form>
+</div>
+{% endblock %}

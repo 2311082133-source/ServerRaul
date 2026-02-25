@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carreras • F1 Race Control</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">🏎️ F1 RACE CONTROL</div>
+    <div class="menu">
+        <a href="/">🏠 Inicio</a>
+        <a href="/pilotos">👤 Pilotos</a>
+        <a href="/vehiculos">🚗 Vehículos</a>
+        <a href="/carreras">🏁 Carreras</a>
+        <a href="/autodromos">🛣️ Autódromos</a>
+        <a href="/logout" style="color:#ff4444;">⏻ Salir</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1 style="color:#e10600;">🏁 Gestión de Carreras</h1>
+
+<input type="text" id="buscadorCarreras" placeholder="Buscar carrera..." onkeyup="filtrarCarreras()">
+
+{% if rol == "admin" %}
+<div class="card">
+    <h3>Registrar Nueva Carrera</h3>
+    <form method="POST">
+        <input name="nombre" placeholder="Nombre de la carrera" required>
+        <input name="fecha" type="date" required>
+        <input name="lugar" placeholder="Lugar" required>
+        <input name="estado" placeholder="Estado (Programada / En curso / Finalizada)">
+        <button type="submit">Registrar Carrera</button>
+    </form>
+</div>
+{% endif %}
+
+<h2>Lista de Carreras</h2>
+
+<div id="listaCarreras">
+{% for c in carreras %}
+    <div class="card carrera-item">
+        <b>{{c.nombre}}</b><br>
+        📅 Fecha: {{c.fecha}}<br>
+        📍 Lugar: {{c.lugar}}<br>
+        🟢 Estado: {{c.estado}}
+    </div>
+{% else %}
+    <p>No hay carreras registradas.</p>
+{% endfor %}
+</div>
+
+</div>
+
+<div class="footer">
+Sistema de Gestión de Autódromo • F1 Style UI
+</div>
+
+<script>
+function filtrarCarreras(){
+    let input = document.getElementById("buscadorCarreras").value.toLowerCase();
+    let items = document.getElementsByClassName("carrera-item");
+
+    for(let i=0; i<items.length; i++){
+        let texto = items[i].innerText.toLowerCase();
+        items[i].style.display = texto.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

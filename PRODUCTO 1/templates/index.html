@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>F1 Race Control</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b0b0f;
+    color: white;
+}
+
+/* ===== TOP BAR F1 ===== */
+.topbar {
+    background: linear-gradient(90deg, #111, #1a1a1a);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e10600;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e10600;
+}
+
+.menu a {
+    color: white;
+    margin-left: 18px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover { color: #e10600; }
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    height: 380px;
+    background: url("https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/fom-website/2026/Miscellaneous/hamilton-barcelona-shakedown-2026-3.webp") center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, black, transparent);
+}
+
+.hero h1 {
+    position: relative;
+    font-size: 34px;
+    max-width: 600px;
+    color: white;
+}
+
+/* ===== LAYOUT ===== */
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 25px;
+}
+
+/* ===== CARRERAS ===== */
+.card {
+    background: #14141a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #e10600;
+}
+
+/* ===== SIDEBAR NEWS ===== */
+.news-card {
+    display: flex;
+    margin-bottom: 12px;
+    background: #14141a;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.news-card img {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+}
+
+.news-card div {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.estado-Programada { color: #00ff88; font-weight: bold; }
+.estado-EnCurso { color: yellow; font-weight: bold; }
+.estado-Finalizada { color: red; font-weight: bold; }
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: #111;
+    border-top: 2px solid #e10600;
+    margin-top: 40px;
+    font-size: 13px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">🏎️ F1 RACE CONTROL</div>
+    <div class="menu">
+        <a href="/">Inicio</a>
+        <a href="/pilotos">Pilotos</a>
+        <a href="/vehiculos">Vehículos</a>
+        <a href="/carreras">Carreras</a>
+        <a href="/autodromos">Autódromos</a>
+        <a href="/logout" style="color:#ff4444;">Salir</a>
+    </div>
+</div>
+
+<!-- 🔥 IMAGEN GRANDE -->
+<div class="hero">
+    <h1>Gestión de Eventos y Control del Autódromo</h1>
+</div>
+
+<!-- 📰 CONTENIDO -->
+<div class="content">
+
+    <div>
+        <h2>Próximas Carreras</h2>
+        {% for c in carreras %}
+        <div class="card">
+            <b>{{ c.nombre }}</b><br>
+            Fecha: {{ c.fecha }}<br>
+            Estado: <span class="estado-{{c.estado}}">{{ c.estado }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div>
+        <h2>Noticias</h2>
+
+        <div class="news-card">
+            <img src="https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_3392/q_auto/v1740000000/fom-website/2026%20regulations/2026_Explainer_FIA_Above_1920x1080.webp">
+            <div>Nuevo reglamento técnico en pruebas</div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_3392/q_auto/v1740000000/trackside-images/2025/Formula_1_Testing_in_Bahrain___Day_2/2202231035.webp">
+            <div>Equipos listos para la próxima temporada</div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://media.formula1.com/image/upload/t_16by9North/c_lfill,w_3392/q_auto/v1740000000/trackside-images/2025/Formula_1_Testing_in_Bahrain___Day_3/2202454622.webp">
+            <div>Actualización de seguridad en pista</div>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+Sistema de Gestión de Autódromo • Proyecto Python
+</div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pilotos • F1 Race Control</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🔴 BARRA SUPERIOR -->
+<div class="topbar">
+    <div class="logo">🏎️ F1 RACE CONTROL</div>
+    <div class="menu">
+        <a href="/">🏠 Inicio</a>
+        <a href="/pilotos">👤 Pilotos</a>
+        <a href="/vehiculos">🚗 Vehículos</a>
+        <a href="/carreras">🏁 Carreras</a>
+        <a href="/autodromos">🛣️ Autódromos</a>
+        <a href="/logout" style="color:#ff4444;">⏻ Salir</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1 style="color:#e10600;">👤 Gestión de Pilotos</h1>
+
+<!-- 🔍 BUSCADOR -->
+<input type="text" id="buscadorPilotos" placeholder="Buscar piloto..." onkeyup="filtrarPilotos()">
+
+<!-- 👑 FORMULARIO SOLO ADMIN -->
+{% if rol == "admin" %}
+<div class="card">
+    <h3>Registrar Nuevo Piloto</h3>
+    <form method="POST">
+        <input name="nombre" placeholder="Nombre del piloto" required>
+        <input name="edad" placeholder="Edad" required>
+        <input name="equipo" placeholder="Equipo">
+        <input name="categoria" placeholder="Categoría">
+        <button type="submit">Registrar Piloto</button>
+    </form>
+</div>
+{% endif %}
+
+<h2>Lista de Pilotos</h2>
+
+<div id="listaPilotos">
+{% for p in pilotos %}
+    <div class="card piloto-item">
+        <b>{{p.nombre}}</b><br>
+        Edad: {{p.edad}}<br>
+        Equipo: {{p.equipo}}<br>
+        Categoría: {{p.categoria}}
+    </div>
+{% else %}
+    <p>No hay pilotos registrados.</p>
+{% endfor %}
+</div>
+
+</div>
+
+<!-- 🔻 FOOTER -->
+<div class="footer">
+Sistema de Gestión de Autódromo • F1 Style UI
+</div>
+
+<!-- 🔎 SCRIPT BUSCADOR -->
+<script>
+function filtrarPilotos(){
+    let input = document.getElementById("buscadorPilotos").value.toLowerCase();
+    let items = document.getElementsByClassName("piloto-item");
+
+    for(let i=0; i<items.length; i++){
+        let texto = items[i].innerText.toLowerCase();
+        items[i].style.display = texto.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

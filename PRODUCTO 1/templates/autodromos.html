@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Autódromos • F1 Race Control</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">🏎️ F1 RACE CONTROL</div>
+    <div class="menu">
+        <a href="/">🏠 Inicio</a>
+        <a href="/pilotos">👤 Pilotos</a>
+        <a href="/vehiculos">🚗 Vehículos</a>
+        <a href="/carreras">🏁 Carreras</a>
+        <a href="/autodromos">🛣️ Autódromos</a>
+        <a href="/logout" style="color:#ff4444;">⏻ Salir</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1 style="color:#e10600;">🛣️ Gestión de Autódromos</h1>
+
+<input type="text" id="buscadorAuto" placeholder="Buscar autódromo..." onkeyup="filtrarAutos()">
+
+{% if rol == "admin" %}
+<div class="card">
+    <h3>Registrar Autódromo</h3>
+    <form method="POST">
+        <input name="nombre" placeholder="Nombre del autódromo" required>
+        <input name="ubicacion" placeholder="Ubicación" required>
+        <input name="longitud" placeholder="Longitud del circuito (km)" required>
+        <input name="estado" placeholder="Estado (Disponible / Mantenimiento / Cerrado)">
+        <button type="submit">Registrar</button>
+    </form>
+</div>
+{% endif %}
+
+<h2>Lista de Autódromos</h2>
+
+<div id="listaAutos">
+{% for a in autodromos %}
+    <div class="card auto-item">
+        <b>{{a.nombre}}</b><br>
+        📍 Ubicación: {{a.ubicacion}}<br>
+        📏 Longitud: {{a.longitud}} km<br>
+        🟢 Estado: {{a.estado}}
+    </div>
+{% else %}
+    <p>No hay autódromos registrados.</p>
+{% endfor %}
+</div>
+
+</div>
+
+<div class="footer">
+Sistema de Gestión de Autódromo • F1 Style UI
+</div>
+
+<script>
+function filtrarAutos(){
+    let input = document.getElementById("buscadorAuto").value.toLowerCase();
+    let items = document.getElementsByClassName("auto-item");
+
+    for(let i=0; i<items.length; i++){
+        let texto = items[i].innerText.toLowerCase();
+        items[i].style.display = texto.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

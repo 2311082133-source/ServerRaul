@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Vehículos • F1 Race Control</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">🏎️ F1 RACE CONTROL</div>
+    <div class="menu">
+        <a href="/">🏠 Inicio</a>
+        <a href="/pilotos">👤 Pilotos</a>
+        <a href="/vehiculos">🚗 Vehículos</a>
+        <a href="/carreras">🏁 Carreras</a>
+        <a href="/autodromos">🛣️ Autódromos</a>
+        <a href="/logout" style="color:#ff4444;">⏻ Salir</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1 style="color:#e10600;">🚗 Gestión de Vehículos</h1>
+
+<input type="text" id="buscadorVehiculos" placeholder="Buscar vehículo..." onkeyup="filtrarVehiculos()">
+
+{% if rol == "admin" %}
+<div class="card">
+    <h3>Registrar Nuevo Vehículo</h3>
+    <form method="POST">
+        <input name="modelo" placeholder="Modelo" required>
+        <input name="numero" placeholder="Número" required>
+        <input name="tipo" placeholder="Tipo">
+        <input name="estado" placeholder="Estado">
+        <button type="submit">Registrar Vehículo</button>
+    </form>
+</div>
+{% endif %}
+
+<h2>Lista de Vehículos</h2>
+
+<div id="listaVehiculos">
+{% for v in vehiculos %}
+    <div class="card vehiculo-item">
+        <b>{{v.modelo}}</b> #{{v.numero}}<br>
+        Tipo: {{v.tipo}}<br>
+        Estado: {{v.estado}}
+    </div>
+{% else %}
+    <p>No hay vehículos registrados.</p>
+{% endfor %}
+</div>
+
+</div>
+
+<div class="footer">
+Sistema de Gestión de Autódromo • F1 Style UI
+</div>
+
+<script>
+function filtrarVehiculos(){
+    let input = document.getElementById("buscadorVehiculos").value.toLowerCase();
+    let items = document.getElementsByClassName("vehiculo-item");
+
+    for(let i=0; i<items.length; i++){
+        let texto = items[i].innerText.toLowerCase();
+        items[i].style.display = texto.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>
